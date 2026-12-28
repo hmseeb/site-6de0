@@ -89,7 +89,7 @@ nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decor
 .hero { padding-inline: clamp(12px, 1.8vw, 24px); }
 .hero-photo {
   width: 100%; height: clamp(400px, calc(100svh - 300px), 760px);
-  border-radius: 28px; object-position: 50% 100%;
+  border-radius: 28px; object-position: 50% 60%;
 }
 .hero-panel {
   position: relative;
@@ -103,18 +103,16 @@ h1 { font-weight: 800; font-size: clamp(2.25rem, 4vw, 3.625rem); line-height: 1;
 .hero-side p { margin-bottom: 18px; }
 .hero-facts {
   grid-column: 1 / -1; list-style: none;
-  display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 10px 32px;
+  display: flex; flex-wrap: wrap; gap: 10px;
 }
 .hero-facts li {
-  display: flex; align-items: center; gap: 10px;
-  color: var(--ink); font-weight: 600; font-size: 1rem; line-height: 1.4;
-}
-.hero-facts li::before {
-  content: ""; flex: none; width: 7px; height: 12px; margin: -3px 2px 0 3px;
-  border: solid var(--blue); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg);
+  padding: 8px 18px; border-radius: var(--radius-pill);
+  background: var(--tint); color: var(--ink); font-weight: 500; font-size: 1rem;
 }
 @media (min-width: 961px) {
   .hero-side { align-self: center; }
+  .hero-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .hero-facts li { text-align: center; }
 }
 @media (min-width: 1100px) { .keep { white-space: nowrap; } }
 
@@ -130,45 +128,29 @@ h1 { font-weight: 800; font-size: clamp(2.25rem, 4vw, 3.625rem); line-height: 1;
 .tile-feature p { color: #d5e3f2; font-size: 1.125rem; }
 .tile-feature .tile-text { padding: 32px 36px 38px; }
 .tile-replace, .tile-drain { grid-column: span 5; }
-.tile-zoom, .tile-drain img { width: 100%; height: 240px; }
-.tile-zoom { overflow: hidden; }
-.tile-zoom img {
-  width: 100%; height: 100%; object-fit: cover; object-position: 43% 67%;
-  transform: scale(1.7); transform-origin: 43% 50%;
-}
+.tile-replace img, .tile-drain img { width: 100%; height: 190px; }
+.tile-replace img { object-position: 30% 62%; }
 .tile-drain img { object-position: 60% 62%; }
 .tile-action {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 24px; margin-top: 20px; padding: 28px 36px;
+  grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between;
+  gap: 24px; padding: 28px 36px;
 }
 .tile-action p {
   font: 700 clamp(1.375rem, 2.2vw, 1.875rem)/1.2 "Roboto Condensed", "Arial Narrow", sans-serif;
   color: var(--ink); letter-spacing: -.01em;
 }
 
-@media (min-width: 961px) {
-  .services-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); column-gap: 48px; align-items: end; }
-  .services-grid .bento { grid-column: 1 / -1; grid-row: 2; }
-  .services-grid .tile-action {
-    grid-column: 2; grid-row: 1; flex-direction: column; align-items: flex-start; gap: 18px;
-    margin: 0 0 clamp(32px, 4vw, 56px); padding: 0; background: none; border-radius: 0; overflow: visible;
-  }
-  .services-grid .tile-action p { font-size: 1.375rem; }
-}
-
 /* What happens next */
 .next-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
-.pair { position: relative; width: 100%; max-width: 640px; padding-bottom: 72px; }
+.pair { position: relative; padding-bottom: 72px; }
 .pair img { box-shadow: var(--shadow-soft); }
-.pair-back {
-  width: min(480px, 84%); aspect-ratio: 4 / 5; object-fit: cover;
-  border-radius: var(--radius-photo); object-position: 50% 44%;
-  filter: brightness(1.12) saturate(.85);
-}
+.pair-back { width: 84%; aspect-ratio: 1 / 1; border-radius: var(--radius-photo); object-position: 38% 50%; }
 .pair-front {
-  position: absolute; right: 0; bottom: 0; width: 38%; aspect-ratio: 1 / 1;
-  border-radius: var(--radius-photo); object-position: 38% 50%;
-  outline: 10px solid var(--tint);
+  position: absolute; right: 0; bottom: 0; width: 46%; aspect-ratio: 4 / 5;
+  border-radius: var(--radius-photo); object-position: 50% 44%;
+  /* the filter also shifts the outline: this colour renders as --tint after it */
+  outline: 10px solid rgb(208 216 225);
+  filter: brightness(1.12) saturate(.85);
 }
 .steps { list-style: none; counter-reset: step; margin-top: 40px; display: grid; gap: 32px; }
 .steps li { counter-increment: step; position: relative; padding-left: 80px; }
@@ -297,8 +279,7 @@ textarea { min-height: 132px; resize: vertical; }
   .faq-grid h2 { position: static; }
   .tile-feature, .tile-replace, .tile-drain { grid-column: 1 / -1; }
   .tile-feature img { min-height: 0; flex: none; height: 440px; }
-  .tile-zoom, .tile-drain img { height: 340px; }
-  .tile-zoom img { transform: scale(1.4); }
+  .tile-replace img, .tile-drain img { height: 340px; }
   .area-grid img { grid-column: 1 / -1; }
   .area-panel { grid-column: 1 / -1; grid-row: 2; margin: -72px 20px 0; }
   .estimate-grid { grid-template-columns: 1fr; grid-template-areas: "intro" "form" "tips"; grid-template-rows: none; }
@@ -309,14 +290,13 @@ textarea { min-height: 132px; resize: vertical; }
   .header-row { gap: 12px; }
   .site-header .wordmark { font-size: 1.25rem; }
   .btn-small { padding: 10px 16px; font-size: .9375rem; }
-  .hero-photo { height: clamp(250px, 44svh, 400px); object-position: 45% 100%; border-radius: 28px; }
+  .hero-photo { height: clamp(250px, 44svh, 400px); object-position: 82% 100%; border-radius: 24px; }
   .hero-panel { margin: -56px 4px 0; padding: 24px 20px; border-radius: 24px; gap: 16px; }
   h1 { font-size: clamp(1.875rem, 9.2vw, 2.375rem); }
   .hero-side .btn { width: 100%; }
-  .hero-facts { display: grid; gap: 6px; }
+  .hero-facts li { padding: 7px 14px; }
   .tile-feature img { height: 320px; }
-  .tile-zoom, .tile-drain img { height: 260px; }
-  .tile-zoom img { transform: scale(1.9); transform-origin: 43% 64%; }
+  .tile-replace img, .tile-drain img { height: 260px; }
   .tile-feature .tile-text, .tile-text { padding: 24px 22px 28px; }
   .tile-action { flex-direction: column; align-items: stretch; padding: 26px 22px; }
   .pair { padding-bottom: 48px; }
@@ -340,6 +320,8 @@ textarea { min-height: 132px; resize: vertical; }
 @media (max-width: 479px) {
   .hero-photo { height: clamp(240px, 40svh, 400px); }
   .hero-panel { padding-bottom: 20px; }
+  .hero-facts { display: grid; gap: 6px; }
+  .hero-facts li { padding: 0; background: none; border-radius: 0; font-size: 15px; line-height: 1.4; }
 }
 @media (max-width: 350px) {
   .site-header .wordmark { max-width: 6.5em; line-height: 1.05; }
