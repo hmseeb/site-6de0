@@ -142,15 +142,17 @@ h1 { font-weight: 800; font-size: clamp(2.25rem, 4vw, 3.625rem); line-height: 1;
 
 /* What happens next */
 .next-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
-.pair { position: relative; padding-bottom: 72px; }
+.pair { position: relative; width: 100%; max-width: 640px; padding-bottom: 72px; }
 .pair img { box-shadow: var(--shadow-soft); }
-.pair-back { width: 84%; aspect-ratio: 1 / 1; border-radius: var(--radius-photo); object-position: 38% 50%; }
-.pair-front {
-  position: absolute; right: 0; bottom: 0; width: 46%; aspect-ratio: 4 / 5;
+.pair-back {
+  width: min(480px, 84%); aspect-ratio: 4 / 5; object-fit: cover;
   border-radius: var(--radius-photo); object-position: 50% 44%;
-  /* the filter also shifts the outline: this colour renders as --tint after it */
-  outline: 10px solid rgb(208 216 225);
   filter: brightness(1.12) saturate(.85);
+}
+.pair-front {
+  position: absolute; right: 0; bottom: 0; width: 38%; aspect-ratio: 1 / 1;
+  border-radius: var(--radius-photo); object-position: 38% 50%;
+  outline: 10px solid var(--tint);
 }
 .steps { list-style: none; counter-reset: step; margin-top: 40px; display: grid; gap: 32px; }
 .steps li { counter-increment: step; position: relative; padding-left: 80px; }
