@@ -143,7 +143,9 @@ h1 { font-weight: 800; font-size: clamp(2.25rem, 4vw, 3.625rem); line-height: 1;
 .pair-front {
   position: absolute; right: 0; bottom: 0; width: 46%; aspect-ratio: 4 / 5;
   border-radius: var(--radius-photo); object-position: 50% 44%;
-  outline: 10px solid var(--tint);
+  /* the filter also shifts the outline: this colour renders as --tint after it */
+  outline: 10px solid rgb(208 216 225);
+  filter: brightness(1.12) saturate(.85);
 }
 .steps { list-style: none; counter-reset: step; margin-top: 40px; display: grid; gap: 32px; }
 .steps li { counter-increment: step; position: relative; padding-left: 80px; }
