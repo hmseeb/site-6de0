@@ -138,12 +138,22 @@ h1 { font-weight: 800; font-size: clamp(2.25rem, 4vw, 3.625rem); line-height: 1;
 }
 .tile-drain img { object-position: 60% 62%; }
 .tile-action {
-  grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between;
-  gap: 24px; padding: 28px 36px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 24px; margin-top: 20px; padding: 28px 36px;
 }
 .tile-action p {
   font: 700 clamp(1.375rem, 2.2vw, 1.875rem)/1.2 "Roboto Condensed", "Arial Narrow", sans-serif;
   color: var(--ink); letter-spacing: -.01em;
+}
+
+@media (min-width: 961px) {
+  .services-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); column-gap: 48px; align-items: end; }
+  .services-grid .bento { grid-column: 1 / -1; grid-row: 2; }
+  .services-grid .tile-action {
+    grid-column: 2; grid-row: 1; flex-direction: column; align-items: flex-start; gap: 18px;
+    margin: 0 0 clamp(32px, 4vw, 56px); padding: 0; background: none; border-radius: 0; overflow: visible;
+  }
+  .services-grid .tile-action p { font-size: 1.375rem; }
 }
 
 /* What happens next */
