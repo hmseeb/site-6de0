@@ -317,6 +317,12 @@ textarea { min-height: 132px; resize: vertical; }
   .footer-row { flex-direction: column; }
   .site-footer nav { display: grid; grid-template-columns: auto auto; margin-inline: -12px; }
 }
+@media (max-width: 479px) {
+  .hero-photo { height: clamp(240px, 40svh, 400px); }
+  .hero-panel { padding-bottom: 20px; }
+  .hero-facts { display: grid; gap: 6px; }
+  .hero-facts li { padding: 0; background: none; border-radius: 0; font-size: 15px; line-height: 1.4; }
+}
 @media (max-width: 350px) {
   .site-header .wordmark { max-width: 6.5em; line-height: 1.05; }
 }
