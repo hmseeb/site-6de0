@@ -109,6 +109,11 @@ h1 { font-weight: 800; font-size: clamp(2.25rem, 4vw, 3.625rem); line-height: 1;
   padding: 8px 18px; border-radius: var(--radius-pill);
   background: var(--tint); color: var(--ink); font-weight: 500; font-size: 1rem;
 }
+@media (min-width: 961px) {
+  .hero-side { align-self: center; }
+  .hero-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .hero-facts li { text-align: center; }
+}
 @media (min-width: 1100px) { .keep { white-space: nowrap; } }
 
 /* Services */
