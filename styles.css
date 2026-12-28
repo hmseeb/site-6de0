@@ -128,8 +128,12 @@ h1 { font-weight: 800; font-size: clamp(2.25rem, 4vw, 3.625rem); line-height: 1;
 .tile-feature p { color: #d5e3f2; font-size: 1.125rem; }
 .tile-feature .tile-text { padding: 32px 36px 38px; }
 .tile-replace, .tile-drain { grid-column: span 5; }
-.tile-replace img, .tile-drain img { width: 100%; height: 190px; }
-.tile-replace img { object-position: 30% 62%; }
+.tile-zoom, .tile-drain img { width: 100%; height: 240px; }
+.tile-zoom { overflow: hidden; }
+.tile-zoom img {
+  width: 100%; height: 100%; object-fit: cover; object-position: 43% 67%;
+  transform: scale(1.7); transform-origin: 43% 50%;
+}
 .tile-drain img { object-position: 60% 62%; }
 .tile-action {
   grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between;
@@ -281,7 +285,8 @@ textarea { min-height: 132px; resize: vertical; }
   .faq-grid h2 { position: static; }
   .tile-feature, .tile-replace, .tile-drain { grid-column: 1 / -1; }
   .tile-feature img { min-height: 0; flex: none; height: 440px; }
-  .tile-replace img, .tile-drain img { height: 340px; }
+  .tile-zoom, .tile-drain img { height: 340px; }
+  .tile-zoom img { transform: scale(1.4); }
   .area-grid img { grid-column: 1 / -1; }
   .area-panel { grid-column: 1 / -1; grid-row: 2; margin: -72px 20px 0; }
   .estimate-grid { grid-template-columns: 1fr; grid-template-areas: "intro" "form" "tips"; grid-template-rows: none; }
@@ -298,7 +303,8 @@ textarea { min-height: 132px; resize: vertical; }
   .hero-side .btn { width: 100%; }
   .hero-facts li { padding: 7px 14px; }
   .tile-feature img { height: 320px; }
-  .tile-replace img, .tile-drain img { height: 260px; }
+  .tile-zoom, .tile-drain img { height: 260px; }
+  .tile-zoom img { transform: scale(1.9); transform-origin: 43% 64%; }
   .tile-feature .tile-text, .tile-text { padding: 24px 22px 28px; }
   .tile-action { flex-direction: column; align-items: stretch; padding: 26px 22px; }
   .pair { padding-bottom: 48px; }
